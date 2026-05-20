@@ -1,0 +1,33 @@
+﻿@page "{id:int}"
+@model FlightManagementFrontend.Pages.Tickets.BookModel
+
+<h2>Book Ticket</h2>
+
+<div>
+
+    <p>
+        <strong>Flight Number:</strong>
+        @Model.Flight.FlightNumber
+    </p>
+
+    <p>
+        <strong>Airline:</strong>
+        @Model.Flight.Airline
+    </p>
+
+    <p>
+        <strong>Route:</strong>
+        @Model.Flight.Source → @Model.Flight.Destination
+    </p>
+
+</div>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Ticket.FlightId" />
+
+    <button type="submit" class="btn btn-primary">
+        Confirm Booking
+    </button>
+
+</form>

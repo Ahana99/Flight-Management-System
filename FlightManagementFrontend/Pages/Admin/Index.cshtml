@@ -1,0 +1,53 @@
+﻿@page
+@model FlightManagementFrontend.Pages.Admin.Flights.IndexModel
+
+<h2>Admin - Manage Flights</h2>
+
+<a class="btn btn-primary" asp-page="Create">Add Flight</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Flight No</th>
+            <th>Airline</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var f in Model.Flights)
+        {
+            <tr>
+                <td>@f.FlightNumber</td>
+                <td>@f.Airline</td>
+                <td>@f.Source</td>
+                <td>@f.Destination</td>
+                <td>@f.TicketPrice</td>
+                <td>@f.Status</td>
+                <td>
+                    <a class="btn btn-warning btn-sm @(f.Status == "Cancelled" ? "disabled" : "")"
+                           asp-page="Edit"
+                           asp-route-id="@f.FlightId">
+                        Edit
+                    </a>
+
+                    <form method="post"
+                          asp-page-handler="Delete"
+                          asp-route-id="@f.FlightId"
+                          style="display:inline;">
+
+                        <button class="btn btn-danger btn-sm"
+                            @(f.Status == "Cancelled" ? "disabled" : "")>
+                            Cancel Flight
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,64 @@
+﻿@page
+@model FlightManagementFrontend.Pages.Flights.IndexModel
+
+<h2 class="mb-4">Available Flights</h2>
+
+@if (Model.Flights.Count == 0)
+{
+    <div class="alert alert-info">
+        No flights available.
+    </div>
+}
+else{
+   <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Flight Number</th>
+                <th>Airline</th>
+                <th>Route</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var flight in Model.Flights)
+            {
+                <tr>
+                    @if(flight.Status != "Cancelled")
+                    {
+                        <td>@flight.FlightNumber</td>
+
+                        <td>@flight.Airline</td>
+
+                        <td>
+                            @flight.Source → @flight.Destination
+                        </td>
+
+                        <td>@flight.DepartureTime</td>
+
+                        <td>@flight.ArrivalTime</td>
+
+                        <td>₹@flight.TicketPrice</td>
+
+                        <td>
+                            <a href="/Tickets/Book/@flight.FlightId"
+                                   class="btn btn-primary btn-sm">
+                                Book Ticket
+                            </a>
+                        </td>
+                    }
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+}

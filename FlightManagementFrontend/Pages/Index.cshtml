@@ -1,0 +1,37 @@
+﻿@page
+@model FlightManagementFrontend.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="d-flex justify-content-center align-items-center"
+     style="height: 70vh;">
+
+    <div class="text-center">
+
+        <h1 class="display-4 mb-4">
+            Flight Management System
+        </h1>
+
+        <p class="lead mb-5">
+            Welcome to the flight booking system
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center">
+
+            <a href="/Accounts/Login"
+                   class="btn btn-primary btn-lg">
+                Login
+            </a>
+
+            <a href="/Accounts/Register"
+                   class="btn btn-outline-primary btn-lg">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

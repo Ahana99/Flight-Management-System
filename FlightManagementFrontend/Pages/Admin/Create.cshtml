@@ -1,0 +1,24 @@
+﻿@page
+@model FlightManagementFrontend.Pages.Admin.Flights.CreateModel
+
+<h2>Create Flight</h2>
+
+<form method="post">
+
+    <input asp-for="Flight.FlightNumber" class="form-control" placeholder="Flight Number" />
+    <input asp-for="Flight.Airline" class="form-control mt-2" placeholder="Airline" />
+    <input asp-for="Flight.Source" class="form-control mt-2" placeholder="Source" />
+    <input asp-for="Flight.Destination" class="form-control mt-2" placeholder="Destination" />
+
+    <input asp-for="Flight.DepartureTime" type="datetime-local" class="form-control mt-2" />
+    <input asp-for="Flight.ArrivalTime" type="datetime-local" class="form-control mt-2" />
+
+    <input asp-for="Flight.TicketPrice" class="form-control mt-2" placeholder="Price" />
+
+    <select asp-for="Flight.Status" class="form-control mt-2">
+        <option value="Active">Active</option>
+    </select>
+
+    <button class="btn btn-success mt-3">Create</button>
+
+</form>

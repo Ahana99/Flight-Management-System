@@ -1,0 +1,25 @@
+﻿@page "{id:int}"
+@model FlightManagementFrontend.Pages.Admin.Flights.EditModel
+
+<h2>Edit Flight</h2>
+
+<form method="post">
+
+    <input asp-for="Flight.FlightNumber" class="form-control" />
+    <input asp-for="Flight.Airline" class="form-control mt-2" />
+    <input asp-for="Flight.Source" class="form-control mt-2" />
+    <input asp-for="Flight.Destination" class="form-control mt-2" />
+
+    <input asp-for="Flight.DepartureTime" type="datetime-local" class="form-control mt-2" />
+    <input asp-for="Flight.ArrivalTime" type="datetime-local" class="form-control mt-2" />
+
+    <input asp-for="Flight.TicketPrice" class="form-control mt-2" />
+
+    <select asp-for="Flight.Status" class="form-control mt-2">
+        <option value="Active">Active</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <button class="btn btn-primary mt-3">Update</button>
+
+</form>

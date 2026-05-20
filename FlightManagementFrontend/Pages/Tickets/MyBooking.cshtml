@@ -1,0 +1,70 @@
+﻿@page
+@model FlightManagementFrontend.Pages.Tickets.MyBookingModel
+
+<h2 class="mb-4">My Bookings</h2>
+
+@if (Model.Tickets.Count == 0)
+{
+    <div class="alert alert-info">
+        No flights available.
+    </div>
+}
+else
+{
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Flight Number</th>
+            <th>Airline</th>
+            <th>Route</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var t in Model.Tickets)
+        {
+            var flight =
+                Model.Flights.FirstOrDefault(f => f.FlightId == t.FlightId);
+
+                <tr class="@(flight?.Status == "Cancelled" ? "table-secondary opacity-75" : "")">
+
+                <td>@flight?.FlightNumber</td>
+
+                <td>@flight?.Airline</td>
+
+                <td>
+                    @flight?.Source → @flight?.Destination
+                </td>
+
+                <td>
+                        @if (flight?.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Flight Cancelled</span>
+                        }
+                        else
+                        {
+                            <form method="post"
+                                  asp-page="/Tickets/Cancel"
+                                  asp-route-id="@t.TicketId">
+
+                                <button class="btn btn-danger btn-sm">
+                                    Cancel
+                                </button>
+
+                            </form>
+                        }
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+}

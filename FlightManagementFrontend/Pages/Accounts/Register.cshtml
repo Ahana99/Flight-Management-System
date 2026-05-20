@@ -1,0 +1,41 @@
+﻿@page
+@model FlightManagementFrontend.Pages.Accounts.RegisterModel
+
+<div align="center">
+    <h2>Register</h2>
+
+    <form method="post" asp-antiforgery="true">
+
+        <div>
+            <label>Username</label>
+            <input asp-for="RegisterDto.Username" />
+        </div>
+
+        <br />
+
+        <div>
+            <label>Password</label>
+            <input asp-for="RegisterDto.Password"
+                   type="password" />
+        </div>
+
+        <br />
+
+        <div>
+            <label>Role</label>
+
+            <select asp-for="RegisterDto.Role">
+                <option value="Traveler">Traveler</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+
+        <br />
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+</div>
+

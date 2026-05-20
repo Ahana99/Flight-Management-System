@@ -1,0 +1,42 @@
+﻿@page
+@model FlightManagementFrontend.Pages.Accounts.LoginModel
+
+<div align="center">
+
+    <h2>Login</h2>
+
+    <form method="post" asp-antiforgery="true">
+
+        <div>
+            <label>Username</label>
+            <br />
+
+            <input asp-for="LoginDto.Username" />
+        </div>
+
+        <br />
+
+        <div>
+            <label>Password</label>
+            <br />
+
+            <input asp-for="LoginDto.Password"
+                   type="password" />
+        </div>
+
+        <br />
+
+        <button type="submit">
+            Login
+        </button>
+
+        
+        <button type="button">
+            <a href="/Accounts/Register">Create Account</a>
+        </button>
+
+    </form>
+
+    <br />
+
+</div>
