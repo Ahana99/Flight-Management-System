@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "UserService\\UserService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "FlightService\\FlightService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "TicketService\\TicketService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ApiGateway\\ApiGateway.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "FlightManagementFrontend\\FlightManagementFrontend.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

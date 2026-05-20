@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="FlightService.Tests/FlightService.Tests.csproj" Id="d0688e9c-db81-4de3-ae4f-fb87aa5d75ef" />
+    <Project Path="TicketService.Tests/TicketService.Tests.csproj" Id="abd5318b-745c-4194-b006-e8fe0dc2e1b5" />
+    <Project Path="UserService.Tests/UserService.Tests.csproj" Id="9cdb81bc-ef18-400d-b093-c6ce1e02d189" />
+  </Folder>
+  <Project Path="ApiGateway/ApiGateway.csproj" Id="2250474a-f009-407d-9805-79fbc8d49bbe" />
+  <Project Path="FlightManagementFrontend/FlightManagementFrontend.csproj" Id="2d7838da-4338-49b5-8d3d-d00b25d974c3" />
+  <Project Path="FlightService/FlightService.csproj" Id="1a53d659-ba91-4380-8044-ec2c0d8a3460" />
+  <Project Path="TicketService/TicketService.csproj" Id="21e0a8bf-5156-4684-b2d2-9d1f0a6aab1f" />
+  <Project Path="UserService/UserService.csproj" />
+</Solution>
